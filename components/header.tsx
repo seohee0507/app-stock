@@ -56,7 +56,7 @@ export function Header() {
               StockFlow
             </span>
           </Link>
-          <nav className="flex items-center gap-4">
+          <nav className="flex items-center gap-2">
             {navItem.map((item, idx) => {
               const isActive = pathname === item.href;
               return (
@@ -64,8 +64,10 @@ export function Header() {
                   key={idx}
                   href={item.href}
                   className={cn(
-                    'hover:text-foreground text-sm font-medium transition-colors',
-                    isActive ? 'text-foreground' : 'text-muted-foreground',
+                    'hover:text-foreground px-0.5 py-1 text-sm font-medium transition-colors',
+                    isActive
+                      ? 'text-primary after:bg-primary relative font-bold after:absolute after:bottom-0 after:left-0 after:inline-block after:h-0.5 after:w-full after:content-[""]'
+                      : 'text-muted-foreground',
                   )}
                 >
                   {item.label}

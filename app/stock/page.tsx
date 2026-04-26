@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { Header } from '@/components/header';
 import { Category, GetItemsParams, InventoryItem, InventoryItemInput } from '@/lib/types';
 import { inventoryApi } from '@/lib/api/inventory';
@@ -20,7 +20,7 @@ import {
 import { Plus, Loader2, ChevronDown } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
 
-export default function InventoryStock() {
+function InventoryContent() {
   const searchParams = useSearchParams();
   const initialCategory = searchParams.get('category') || undefined;
   const initialStatus = searchParams.get('status') || undefined;
@@ -257,5 +257,19 @@ export default function InventoryStock() {
         onAdd={handleAddItem}
       />
     </div>
+  );
+}
+
+export default function InventoryStock() {
+  return (
+    <Suspense
+      fallback={
+        <div className="bg-background flex min-h-screen items-center justify-center">
+          <Loader2 className="text-primary h-8 w-8 animate-spin" />
+        </div>
+      }
+    >
+      <InventoryContent />
+    </Suspense>
   );
 }
