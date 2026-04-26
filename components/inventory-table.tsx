@@ -290,7 +290,9 @@ export function InventoryTable({
                                 color={item.categories?.color || 'chart-1'}
                                 size="sm"
                               />
-                              <span className="text-xs leading-4">{item.categories?.name}</span>
+                              <span className="text-xs leading-4 whitespace-nowrap">
+                                {item.categories?.name}
+                              </span>
                             </div>
                           </DropdownMenuTrigger>
                           <DropdownMenuContent
