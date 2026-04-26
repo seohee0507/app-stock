@@ -14,7 +14,7 @@ export const inventoryApi = {
     const { data, error } = await supabase
       .from('categories')
       .select('*')
-      .order('created_at', { ascending: false });
+      .order('created_at', { ascending: true });
 
     if (error) throw new Error(error.message);
     return data as Category[];
@@ -24,7 +24,7 @@ export const inventoryApi = {
     const { data, error } = await supabase
       .from('categories')
       .select('*, inventory_items(count)')
-      .order('created_at', { ascending: false });
+      .order('created_at', { ascending: true });
 
     if (error) throw new Error(error.message);
 
@@ -94,10 +94,7 @@ export const inventoryApi = {
   // upsert() : Update + Insert - id 있는지 확인 후 한번에 Update
   async syncInventoryItems(items: InventoryItem[], idsToDelete: string[]): Promise<void> {
     if (idsToDelete.length > 0) {
-      const { error } = await supabase
-        .from('inventory_items')
-        .delete()
-        .in('id', idsToDelete);
+      const { error } = await supabase.from('inventory_items').delete().in('id', idsToDelete);
 
       if (error) throw new Error(error.message);
     }

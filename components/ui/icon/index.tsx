@@ -35,3 +35,5 @@ export const IconBox = (props: Omit<IconProps, 'name'>) => <Icon name="IconBox" 
 export const IconFruit = (props: Omit<IconProps, 'name'>) => <Icon name="IconFruit" {...props} />;
 export const IconCoffee = (props: Omit<IconProps, 'name'>) => <Icon name="IconCoffee" {...props} />;
 export const IconSyrup = (props: Omit<IconProps, 'name'>) => <Icon name="IconSyrup" {...props} />;
+export const IconMilk = (props: Omit<IconProps, 'name'>) => <Icon name="IconMilk" {...props} />;
+export const IconPowder = (props: Omit<IconProps, 'name'>) => <Icon name="IconPowder" {...props} />;

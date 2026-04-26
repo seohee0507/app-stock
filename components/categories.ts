@@ -1,5 +1,5 @@
 import { FC, SVGProps } from 'react';
-import { IconBox, IconFruit, IconCoffee, IconSyrup } from './ui/icon';
+import { IconBox, IconFruit, IconCoffee, IconSyrup, IconMilk, IconPowder } from './ui/icon';
 import { IconName } from './ui/icon/icons';
 
 export const CATEGORY_ICONS = [
@@ -7,6 +7,8 @@ export const CATEGORY_ICONS = [
   { name: 'IconFruit', icon: IconFruit },
   { name: 'IconCoffee', icon: IconCoffee },
   { name: 'IconSyrup', icon: IconSyrup },
+  { name: 'IconMilk', icon: IconMilk },
+  { name: 'IconPowder', icon: IconPowder },
 ] as const satisfies readonly { name: IconName; icon: FC<SVGProps<SVGSVGElement>> }[];
 export type CategoryIconName = (typeof CATEGORY_ICONS)[number]['name'];
 
