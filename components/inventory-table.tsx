@@ -1,14 +1,6 @@
 'use client';
 
-import {
-  useState,
-  useRef,
-  useEffect,
-  DragEvent,
-  Dispatch,
-  SetStateAction,
-  FormEvent,
-} from 'react';
+import { useState, useRef, useEffect, DragEvent, Dispatch, SetStateAction, FormEvent } from 'react';
 import { Category, InventoryItem } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { Package, GripVertical, Pencil, Trash2 } from 'lucide-react';
@@ -26,10 +18,7 @@ import BadgeStatus from './BadgeStatus';
 
 interface Props {
   items: InventoryItem[];
-  onSyncInventory: (
-    updateItems: InventoryItem[],
-    deleteItemIds: string[],
-  ) => Promise<void>;
+  onSyncInventory: (updateItems: InventoryItem[], deleteItemIds: string[]) => Promise<void>;
   categories: Category[];
   isEditMode: boolean;
   setIsEditMode: Dispatch<SetStateAction<boolean>>;
@@ -248,15 +237,13 @@ export function InventoryTable({
                             color={item.categories?.color || 'chart-1'}
                             size="sm"
                           />
-                          <span className="text-xs leading-4">
+                          <span className="text-xs leading-4 whitespace-nowrap">
                             {item.categories?.name}
                           </span>
                         </div>
                       </td>
                       <td className="p-2">
-                        <span className="text-foreground text-sm font-medium">
-                          {item.name}
-                        </span>
+                        <span className="text-foreground text-sm font-medium">{item.name}</span>
                       </td>
                       <td className="p-2 text-right">
                         <BadgeStatus
@@ -303,9 +290,7 @@ export function InventoryTable({
                                 color={item.categories?.color || 'chart-1'}
                                 size="sm"
                               />
-                              <span className="text-xs leading-4">
-                                {item.categories?.name}
-                              </span>
+                              <span className="text-xs leading-4">{item.categories?.name}</span>
                             </div>
                           </DropdownMenuTrigger>
                           <DropdownMenuContent
@@ -318,11 +303,7 @@ export function InventoryTable({
                                   key={category.id}
                                   asChild
                                   onSelect={() => {
-                                    handleInputChange(
-                                      item.id,
-                                      'category_id',
-                                      category.id,
-                                    );
+                                    handleInputChange(item.id, 'category_id', category.id);
                                     handleInputChange(item.id, 'categories', category);
                                   }}
                                 >
@@ -344,9 +325,7 @@ export function InventoryTable({
                         <InputTable
                           type="text"
                           value={item.name}
-                          onChange={(e) =>
-                            handleInputChange(item.id, 'name', e.target.value)
-                          }
+                          onChange={(e) => handleInputChange(item.id, 'name', e.target.value)}
                           required
                         />
                       </td>
@@ -354,9 +333,7 @@ export function InventoryTable({
                         <InputTable
                           type="text"
                           value={formatNumber(item.quantity)}
-                          onChange={(e) =>
-                            handleInputChange(item.id, 'quantity', e.target.value)
-                          }
+                          onChange={(e) => handleInputChange(item.id, 'quantity', e.target.value)}
                           className="text-right"
                         />
                       </td>
@@ -365,9 +342,7 @@ export function InventoryTable({
                           <InputTable
                             type="text"
                             value={formatNumber(item.price)}
-                            onChange={(e) =>
-                              handleInputChange(item.id, 'price', e.target.value)
-                            }
+                            onChange={(e) => handleInputChange(item.id, 'price', e.target.value)}
                             className="text-right"
                           />
                           <span className="ml-1 inline-block text-xs">원</span>
